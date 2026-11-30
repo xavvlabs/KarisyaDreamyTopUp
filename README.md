@@ -1,68 +1,99 @@
 
 <div align="center">
 
-# `xav dev`
+# ✦ Karisya Dreamy
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&duration=3000&pause=1000&color=00F7FF&center=true&vCenter=true&width=435&lines=Web+Developer;Creative+Developer;Always+Learning+Something+New" alt="Typing SVG" />
+### Roblox Robux Top Up Website
+
+A modern, dreamy, and responsive web interface for a Robux top-up store.
+
+<img src="https://img.shields.io/badge/Project-Website-ff69b4?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Status-Development-blueviolet?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Platform-Web-9cf?style=for-the-badge" />
 
 </div>
 
 ---
 
-<div align="center">
+## ✨ About
 
-> *"Turning ideas into code, one project at a time."*
+**Karisya Dreamy** is a web-based Robux top-up storefront concept designed with a modern, aesthetic, and user-friendly interface.
 
-</div>
+The project focuses on delivering a simple shopping experience with a dreamy visual style, responsive layouts, and an intuitive top-up flow.
 
-## `$ whoami`
+## 🎀 Features
 
-```javascript
-const developer = {
-    name: "xav dev",
-    role: "Web Developer",
-    focus: ["Web Development", "UI/UX", "Creative Coding"],
-    currentlyLearning: "Always exploring new technologies",
-    mindset: "Build. Break. Learn. Repeat."
-};
+- 🌸 Modern and aesthetic UI design
+- 📱 Responsive layout for different screen sizes
+- 🛒 Robux package selection
+- 💰 Dynamic price display
+- 🎨 Custom visual theme
+- ⚡ Lightweight frontend implementation
+- 🧩 Easy to customize and maintain
+
+## 🛠️ Tech Stack
+
+| Technology | Usage |
+|---|---|
+| HTML5 | Website structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Interactivity and functionality |
+
+## 📸 Preview
+
+<!-- Replace this with your project screenshot -->
+
+<p align="center">
+  <img src="assets/preview.png" alt="Karisya Dreamy Preview" width="90%" />
+</p>
+
+## 📂 Project Structure
+
+```text
+karisya-dreamy/
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+├── assets/
+│   └── preview.png
+└── README.md
 ```
 
-## `$ tech-stack`
+## 🚀 Getting Started
 
-<div align="center">
+Clone this repository:
 
-<img src="https://skillicons.dev/icons?i=html,css,js,ts,nodejs,react,python,git,github,vscode&theme=dark" />
+```bash
+git clone https://github.com/USERNAME/karisya-dreamy.git
+```
 
-</div>
+Navigate to the project directory:
 
-## `$ github-stats`
+```bash
+cd karisya-dreamy
+```
 
-<div align="center">
+Open `index.html` in your browser or run it using Live Server in Visual Studio Code.
 
-<img src="https://github-readme-stats.vercel.app/api?username=xavdev&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" width="49%" />
+## 🎯 Project Goals
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=xavdev&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" width="49%" />
+- Build an aesthetically pleasing digital storefront.
+- Explore frontend development and UI design.
+- Create an intuitive user experience.
+- Practice responsive web development.
 
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=xavdev&theme=tokyonight&hide_border=true&background=0d1117" width="70%" />
+## 👨‍💻 Developer
 
-</div>
+Created with creativity and code.
 
-## `$ contribution-graph`
-
-<div align="center">
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=xavdev&theme=tokyo-night&hide_border=true&bg_color=0d1117" width="100%" />
-
-</div>
+**Karisya Dreamy**
 
 ---
 
 <div align="center">
 
-<img src="https://komarev.com/ghpvc/?username=xavdev&label=PROFILE+VIEWS&color=00F7FF&style=flat" />
-
-<br/>
-
-**Thanks for visiting my profile.**
+*Designed with a dreamy touch ✦*
 
 </div>
