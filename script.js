@@ -344,23 +344,20 @@ if (orderForm) {
       `${String(s.getFullYear()).slice(-2)}-` +
       `${p(s.getHours())}${p(s.getMinutes())}${p(s.getSeconds())}`;
 
-    const pesan = `*PESANAN BARU — KARISYA DREAMY*
+    const pesan = `ʚ ˚ ⊹ ꒰ form order robux visend ꒱ .. ⊹
 
 Order ID: ${orderID}
 
-*DETAIL PESANAN*
-━━━━━━━━━━━━━━━━
-Jenis: ${tipe}
-Paket: ${paket}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Username Roblox: ${username}
 Display Name: ${displayName}
 User ID: ${userId}
+Paket: ${paket}
 Total: ${formatRupiah(harga)}
 Status Akun: Terverifikasi
-━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Halo Admin Karisya Dreamy, saya ingin memesan Robux sesuai detail di atas.
-Mohon informasi pembayaran selanjutnya. Terima kasih.`;
+𓂃 ࣪˖ ִֶָ  hαllooo, kayiess ! aku mau take robux ini 👛🪽sudah isi form dengan lengkap, tinggal tunggu next step ! ありがとう 🫧 🛒`;
 
     const linkWhatsApp = `https://wa.me/${nomorWhatsApp}?text=${encodeURIComponent(pesan)}`;
 
