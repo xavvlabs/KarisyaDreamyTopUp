@@ -2400,3 +2400,284 @@ footer > span {
   width: 450px;
   height: auto;
 }
+
+/* =====================================================
+   BELI ECERAN (CUSTOM NOMINAL)
+   ===================================================== */
+.eceran-section {
+  padding: 80px 0 90px;
+  background: linear-gradient(180deg, #ffe9ef 0%, #fff4f7 55%, #ffffff 100%);
+}
+.eceran-wrapper {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+.eceran-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+  padding: 34px;
+  background: #fff;
+  border: 2px solid #ffd0de;
+  border-radius: 30px;
+  box-shadow:
+    0 8px 0 #ffc0d1,
+    0 24px 48px rgba(240, 80, 124, 0.12);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.eceran-card.picked {
+  border-color: var(--pink-dark);
+  box-shadow:
+    0 8px 0 var(--pink),
+    0 24px 48px rgba(240, 80, 124, 0.18);
+}
+.eceran-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.eceran-head .robux-icon {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  background: var(--grad-soft);
+  box-shadow: inset 0 0 0 2px #ffd0de;
+}
+.eceran-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-bottom: 4px;
+  border-radius: 50px;
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+.eceran-head h3 {
+  font-family: "Fredoka", sans-serif;
+  font-size: 26px;
+  line-height: 1.15;
+}
+.eceran-desc {
+  color: var(--text-light);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+.eceran-rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.eceran-rule-item {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff8fa;
+  border: 1.5px solid var(--border);
+}
+.eceran-rule-item span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-light);
+  margin-bottom: 2px;
+}
+.eceran-rule-item strong {
+  font-family: "Fredoka", sans-serif;
+  font-size: 17px;
+  color: var(--pink-dark);
+}
+.eceran-presets-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+.eceran-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.eceran-calculator {
+  padding: 24px;
+  border-radius: 24px;
+  background: #fff8fa;
+  border: 2px solid var(--border);
+}
+.eceran-input-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.eceran-stepper {
+  display: grid;
+  grid-template-columns: 64px 1fr 64px;
+  gap: 10px;
+  align-items: center;
+}
+.eceran-step-btn {
+  height: 54px;
+  border: 2px solid #ffc0d1;
+  border-radius: 15px;
+  background: #fff;
+  color: var(--pink-dark);
+  font-family: "Fredoka", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #ffd3e0;
+  transition:
+    transform 0.2s var(--ease),
+    background 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+.eceran-step-btn:hover {
+  background: var(--grad-soft);
+  border-color: var(--pink);
+  transform: translateY(-2px);
+}
+.eceran-step-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 transparent;
+}
+.eceran-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 54px;
+  padding: 0 14px;
+  border: 2px solid #ffd0de;
+  border-radius: 15px;
+  background: #fff;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.eceran-input-wrap:focus-within {
+  border-color: var(--pink-dark);
+  box-shadow: var(--ring);
+}
+.eceran-input-wrap span {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-light);
+  flex-shrink: 0;
+}
+.eceran-input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: "Fredoka", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+.eceran-input::-webkit-outer-spin-button,
+.eceran-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.eceran-error {
+  margin-top: 10px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: #fff0f4;
+  border: 1.5px solid #ffb3c9;
+  color: #d62862;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.eceran-error[hidden] {
+  display: none;
+}
+.eceran-total-box {
+  margin-top: 18px;
+}
+.eceran-order-btn {
+  width: 100%;
+  height: 54px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--grad-pink);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 5px 0 var(--pink-deep),
+    0 12px 22px rgba(240, 80, 124, 0.28);
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.2s;
+}
+.eceran-order-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 7px 0 var(--pink-deep),
+    0 16px 26px rgba(240, 80, 124, 0.34);
+}
+.eceran-order-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--pink-deep);
+}
+.eceran-order-btn:disabled {
+  background: #f1d9e0;
+  color: #b58a99;
+  cursor: not-allowed;
+  box-shadow: 0 4px 0 #e3c3cd;
+}
+.eceran-form-group[hidden] {
+  display: none;
+}
+.eceran-form-group {
+  padding: 16px;
+  border-radius: 18px;
+  background: #fff8fa;
+  border: 2px dashed var(--pink);
+}
+
+@media (max-width: 900px) {
+  .eceran-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+}
+@media (max-width: 520px) {
+  .eceran-section {
+    padding: 60px 0 70px;
+  }
+  .eceran-card {
+    padding: 18px;
+    border-radius: 24px;
+  }
+  .eceran-calculator {
+    padding: 16px;
+    border-radius: 18px;
+  }
+  .eceran-rules {
+    grid-template-columns: 1fr;
+  }
+  .eceran-stepper {
+    grid-template-columns: 54px 1fr 54px;
+    gap: 8px;
+  }
+  .eceran-input {
+    font-size: 19px;
+  }
+}

@@ -22,11 +22,31 @@ function formatRupiah(angka) {
 // ELEMENT UTAMA
 // ==========================================
 
+const ECERAN_MIN_ROBUX = 10;
+const ECERAN_HARGA_PER_ROBUX = 140;
+const ECERAN_OPTION_VALUE = "__eceran__";
+
 const paketSelect = document.getElementById("paket");
 const total = document.getElementById("total");
 const totalNote = document.getElementById("totalNote");
 const barTotal = document.getElementById("barTotal");
 const mobileBar = document.getElementById("mobileBar");
+
+const eceranCard = document.getElementById("eceranCard");
+const eceranInput = document.getElementById("eceranInput");
+const eceranMinus = document.getElementById("eceranMinus");
+const eceranPlus = document.getElementById("eceranPlus");
+const eceranError = document.getElementById("eceranError");
+const eceranTotal = document.getElementById("eceranTotal");
+const eceranBreakdown = document.getElementById("eceranBreakdown");
+const eceranOrderBtn = document.getElementById("eceranOrderBtn");
+const eceranPresetChips = document.querySelectorAll("#eceranPresets .chip");
+
+const orderEceranGroup = document.getElementById("orderEceranGroup");
+const orderEceranInput = document.getElementById("orderEceranInput");
+const orderEceranMinus = document.getElementById("orderEceranMinus");
+const orderEceranPlus = document.getElementById("orderEceranPlus");
+const orderEceranError = document.getElementById("orderEceranError");
 
 function tampilTotal(teks) {
   if (total) total.textContent = teks;
@@ -62,15 +82,80 @@ function rapikanHarga() {
 // PILIH PAKET
 // ==========================================
 
+function bacaJumlahEceran(raw) {
+  const teks = String(raw ?? "").trim();
+
+  if (!teks) {
+    return {
+      valid: false,
+      jumlah: 0,
+      harga: 0,
+      error: `Masukkan jumlah Robux minimal ${ECERAN_MIN_ROBUX}.`,
+    };
+  }
+
+  if (!/^\d+$/.test(teks)) {
+    return {
+      valid: false,
+      jumlah: 0,
+      harga: 0,
+      error: `Jumlah Robux harus berupa angka bulat (minimal ${ECERAN_MIN_ROBUX} Robux).`,
+    };
+  }
+
+  const jumlah = Number(teks);
+
+  if (jumlah < ECERAN_MIN_ROBUX) {
+    return {
+      valid: false,
+      jumlah,
+      harga: 0,
+      error: `Minimal pembelian eceran adalah ${ECERAN_MIN_ROBUX} Robux. Di bawah ${ECERAN_MIN_ROBUX} Robux tidak dapat diproses.`,
+    };
+  }
+
+  return {
+    valid: true,
+    jumlah,
+    harga: jumlah * ECERAN_HARGA_PER_ROBUX,
+    error: "",
+  };
+}
+
+function getRawEceranValue() {
+  if (orderEceranGroup && !orderEceranGroup.hidden && orderEceranInput) {
+    return orderEceranInput.value;
+  }
+  return eceranInput ? eceranInput.value : "";
+}
+
+function perbaruiTombolOrder() {
+  if (!orderButton) return;
+  const eceranDipilih =
+    paketSelect && paketSelect.value === ECERAN_OPTION_VALUE;
+  const eceranValid =
+    !eceranDipilih || bacaJumlahEceran(getRawEceranValue()).valid;
+
+  orderButton.disabled = !(akunRobloxTerverifikasi && eceranValid);
+}
+
 function tandaiKartuTerpilih() {
   if (!paketSelect) return;
 
   const nilai = paketSelect.value;
+  const eceranDipilih = nilai === ECERAN_OPTION_VALUE;
 
   document.querySelectorAll(".package-card").forEach(function (kartu) {
     const nama = kartu.querySelector("h3").textContent.trim();
-    kartu.classList.toggle("picked", Boolean(nilai) && nama === nilai);
+    kartu.classList.toggle(
+      "picked",
+      Boolean(nilai) && !eceranDipilih && nama === nilai,
+    );
   });
+
+  if (eceranCard) {
+    eceranCard.classList.toggle("picked", eceranDipilih);
+  }
 }
 
 function pilihPaket(namaPaket, harga, tipe) {
@@ -107,14 +192,32 @@ function pilihPaket(namaPaket, harga, tipe) {
 function updateTotal() {
   if (!paketSelect) return;
 
-  const opt = paketSelect.options[paketSelect.selectedIndex];
-  const harga = opt ? Number(opt.dataset.price) : 0;
+  const eceranDipilih = paketSelect.value === ECERAN_OPTION_VALUE;
 
-  tampilTotal(formatRupiah(harga));
+  if (orderEceranGroup) {
+    orderEceranGroup.hidden = !eceranDipilih;
+  }
 
-  if (totalNote) totalNote.textContent = "Sesuai paket yang dipilih";
+  if (eceranDipilih) {
+    const status = bacaJumlahEceran(getRawEceranValue());
+    tampilTotal(formatRupiah(status.valid ? status.harga : 0));
+
+    if (totalNote) {
+      totalNote.textContent = status.valid
+        ? `${status.jumlah.toLocaleString("id-ID")} Robux Eceran (Rp140/Robux)`
+        : `Minimal pembelian eceran ${ECERAN_MIN_ROBUX} Robux`;
+    }
+  } else {
+    const opt = paketSelect.options[paketSelect.selectedIndex];
+    const harga = opt ? Number(opt.dataset.price) || 0 : 0;
+
+    tampilTotal(formatRupiah(harga));
+
+    if (totalNote) totalNote.textContent = "Sesuai paket yang dipilih";
+  }
 
   tandaiKartuTerpilih();
+  perbaruiTombolOrder();
 }
 
 if (paketSelect) {
@@ -123,6 +226,135 @@ if (paketSelect) {
     cekMobileBar();
   });
 }
+
+// ==========================================
+// BELI ECERAN (CUSTOM NOMINAL)
+// ==========================================
+
+function renderEceranState(rawValue, sourceInput) {
+  const nilaiTeks = String(rawValue ?? "");
+
+  if (eceranInput && sourceInput !== eceranInput) {
+    eceranInput.value = nilaiTeks;
+  }
+  if (orderEceranInput && sourceInput !== orderEceranInput) {
+    orderEceranInput.value = nilaiTeks;
+  }
+
+  const status = bacaJumlahEceran(nilaiTeks);
+
+  if (eceranTotal) {
+    eceranTotal.textContent = formatRupiah(status.valid ? status.harga : 0);
+  }
+  if (eceranBreakdown) {
+    eceranBreakdown.textContent = status.valid
+      ? `${status.jumlah.toLocaleString("id-ID")} Robux × Rp140`
+      : `Minimal ${ECERAN_MIN_ROBUX} Robux`;
+  }
+  if (eceranOrderBtn) {
+    eceranOrderBtn.disabled = !status.valid;
+  }
+
+  if (eceranError) {
+    eceranError.hidden = status.valid;
+    eceranError.textContent = status.error;
+  }
+  if (orderEceranError) {
+    orderEceranError.hidden = status.valid;
+    orderEceranError.textContent = status.error;
+  }
+
+  eceranPresetChips.forEach(function (chip) {
+    const nominal = Number(chip.getAttribute("data-eceran"));
+    chip.classList.toggle("active", status.valid && status.jumlah === nominal);
+  });
+
+  if (paketSelect && paketSelect.value === ECERAN_OPTION_VALUE) {
+    updateTotal();
+    cekMobileBar();
+  }
+}
+
+function ubahEceranStep(delta, sourceInput) {
+  const current = Number(String(sourceInput ? sourceInput.value : "").trim());
+  let next;
+
+  if (!Number.isFinite(current) || current < ECERAN_MIN_ROBUX) {
+    next = ECERAN_MIN_ROBUX;
+  } else {
+    next = Math.max(ECERAN_MIN_ROBUX, Math.floor(current) + delta);
+  }
+
+  renderEceranState(String(next), null);
+}
+
+(function initEceran() {
+  if (eceranInput) {
+    eceranInput.addEventListener("input", function () {
+      renderEceranState(eceranInput.value, eceranInput);
+    });
+  }
+
+  if (orderEceranInput) {
+    orderEceranInput.addEventListener("input", function () {
+      renderEceranState(orderEceranInput.value, orderEceranInput);
+    });
+  }
+
+  if (eceranMinus) {
+    eceranMinus.addEventListener("click", function () {
+      ubahEceranStep(-10, eceranInput);
+    });
+  }
+  if (eceranPlus) {
+    eceranPlus.addEventListener("click", function () {
+      ubahEceranStep(10, eceranInput);
+    });
+  }
+  if (orderEceranMinus) {
+    orderEceranMinus.addEventListener("click", function () {
+      ubahEceranStep(-10, orderEceranInput);
+    });
+  }
+  if (orderEceranPlus) {
+    orderEceranPlus.addEventListener("click", function () {
+      ubahEceranStep(10, orderEceranInput);
+    });
+  }
+
+  eceranPresetChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      const nominal = chip.getAttribute("data-eceran");
+      renderEceranState(nominal, null);
+    });
+  });
+
+  if (eceranOrderBtn) {
+    eceranOrderBtn.addEventListener("click", function () {
+      const status = bacaJumlahEceran(eceranInput ? eceranInput.value : "");
+      if (!status.valid) {
+        renderEceranState(eceranInput ? eceranInput.value : "", null);
+        if (eceranInput) eceranInput.focus();
+        return;
+      }
+
+      if (paketSelect) {
+        paketSelect.value = ECERAN_OPTION_VALUE;
+      }
+
+      renderEceranState(String(status.jumlah), null);
+      updateTotal();
+      cekMobileBar();
+
+      const orderEl = document.getElementById("order");
+      if (orderEl) {
+        orderEl.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  }
+
+  renderEceranState(eceranInput ? eceranInput.value : "10", null);
+})();
 
 // ==========================================
 // FILTER PAKET
@@ -196,6 +428,7 @@ function resetVerifikasiRoblox() {
   if (robloxDisplayNameValue) robloxDisplayNameValue.value = "";
 
   if (orderButton) orderButton.disabled = true;
+  perbaruiTombolOrder();
 }
 
 if (usernameInput) {
@@ -286,7 +519,7 @@ if (verifyButton) {
       robloxStatus.className = "roblox-status success";
 
       akunRobloxTerverifikasi = true;
-      orderButton.disabled = false;
+      perbaruiTombolOrder();
     } catch (error) {
       console.error("Roblox verification error:", error);
 
@@ -330,8 +563,22 @@ if (orderForm) {
 
     const selectedOption = paketSelect.options[paketSelect.selectedIndex];
 
-    const paket = selectedOption.value;
-    const harga = Number(selectedOption.dataset.price);
+    let paket = selectedOption.value;
+    let harga = Number(selectedOption.dataset.price);
+
+    if (paket === ECERAN_OPTION_VALUE) {
+      const statusEceran = bacaJumlahEceran(
+        orderEceranInput ? orderEceranInput.value : "",
+      );
+      if (!statusEceran.valid) {
+        alert(statusEceran.error);
+        if (orderEceranInput) orderEceranInput.focus();
+        return;
+      }
+      paket = `${statusEceran.jumlah.toLocaleString("id-ID")} Robux (Eceran)`;
+      harga = statusEceran.harga;
+    }
+
     const tipe = selectedOption.dataset.type;
     const userId = robloxUserIdValue.value;
     const displayName = robloxDisplayNameValue.value;
@@ -474,8 +721,12 @@ function cekMobileBar() {
   if (mobileBar && orderSection && paketSelect) {
     const rect = orderSection.getBoundingClientRect();
     const sedangDiForm = rect.top < window.innerHeight && rect.bottom > 0;
+    const eceranDipilih = paketSelect.value === ECERAN_OPTION_VALUE;
+    const adaNominalValid =
+      Boolean(paketSelect.value) &&
+      (!eceranDipilih || bacaJumlahEceran(getRawEceranValue()).valid);
 
-    mobileBar.hidden = !(paketSelect.value && !sedangDiForm);
+    mobileBar.hidden = !(adaNominalValid && !sedangDiForm);
   }
 }
 
