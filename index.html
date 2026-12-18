@@ -29,7 +29,7 @@
             <nav>
                 <a href="#home1">Beranda</a>
                 <a href="#price">Harga</a>
-                <a href="#eceran">Beli Eceran</a>
+                <a href="#eceran">Robux Nominal Lain</a>
                 <a href="#how">Cara Pesan</a>
                 <a href="#faq">FAQ</a>
                 <a href="#order" class="nav-order">Pesan Sekarang</a>
@@ -432,11 +432,11 @@
         </div>
     </section>
 
-    <!-- BELI ECERAN -->
+    <!-- ROBUX NOMINAL LAIN -->
     <section class="eceran-section" id="eceran">
         <div class="section-heading">
-            <div class="section-label">BELI ECERAN</div>
-            <h2>Nominal di luar pricelist? <span>Beli eceran aja.</span></h2>
+            <div class="section-label">ROBUX NOMINAL LAIN</div>
+            <h2>Nominal di luar pricelist? <span>Pilih Robux nominal lain.</span></h2>
             <p>Atur jumlah Robux sesuai kebutuhanmu. Harga Rp1.400 per 10 Robux dengan minimal pembelian 10 Robux.</p>
         </div>
 
@@ -465,48 +465,49 @@
 
                     <div class="eceran-presets-wrap">
                         <span class="eceran-presets-label">Pilih cepat:</span>
-                        <div class="eceran-presets" id="eceranPresets" role="group" aria-label="Nominal cepat eceran">
-                            <button type="button" class="chip active" data-eceran="10">10 Robux</button>
-                            <button type="button" class="chip" data-eceran="20">20 Robux</button>
-                            <button type="button" class="chip" data-eceran="30">30 Robux</button>
-                            <button type="button" class="chip" data-eceran="40">40 Robux</button>
-                            <button type="button" class="chip" data-eceran="70">70 Robux</button>
-                            <button type="button" class="chip" data-eceran="120">120 Robux</button>
+                            <div class="eceran-presets" id="eceranPresets" role="group"
+                                aria-label="Pilih cepat Robux nominal lain">
+                                <button type="button" class="chip active" data-eceran="10">10 Robux</button>
+                                <button type="button" class="chip" data-eceran="20">20 Robux</button>
+                                <button type="button" class="chip" data-eceran="30">30 Robux</button>
+                                <button type="button" class="chip" data-eceran="40">40 Robux</button>
+                                <button type="button" class="chip" data-eceran="70">70 Robux</button>
+                                <button type="button" class="chip" data-eceran="120">120 Robux</button>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="eceran-calculator">
-                    <label for="eceranInput" class="eceran-input-label">Masukkan Jumlah Robux</label>
-                    <div class="eceran-stepper">
-                        <button type="button" class="eceran-step-btn" id="eceranMinus"
-                            aria-label="Kurangi 10 Robux">-10</button>
-                        <div class="eceran-input-wrap">
-                            <input type="number" id="eceranInput" class="eceran-input" min="10" step="1" value="10"
-                                inputmode="numeric" placeholder="Min. 10">
-                            <span>Robux</span>
+                    <div class="eceran-calculator">
+                        <label for="eceranInput" class="eceran-input-label">Masukkan Jumlah Robux</label>
+                        <div class="eceran-stepper">
+                            <button type="button" class="eceran-step-btn" id="eceranMinus"
+                                aria-label="Kurangi 10 Robux">-10</button>
+                            <div class="eceran-input-wrap">
+                                <input type="number" id="eceranInput" class="eceran-input" min="10" step="1" value="10"
+                                    inputmode="numeric" placeholder="Min. 10">
+                                <span>Robux</span>
+                            </div>
+                            <button type="button" class="eceran-step-btn" id="eceranPlus"
+                                aria-label="Tambah 10 Robux">+10</button>
                         </div>
-                        <button type="button" class="eceran-step-btn" id="eceranPlus"
-                            aria-label="Tambah 10 Robux">+10</button>
-                    </div>
-                    <small class="input-note">Minimal pembelian 10 Robux. Pembelian di bawah 10 Robux tidak dapat
-                        diproses.</small>
-                    <div id="eceranError" class="eceran-error" hidden></div>
+                        <small class="input-note">Minimal pembelian 10 Robux. Pembelian di bawah 10 Robux tidak dapat
+                            diproses.</small>
+                        <div id="eceranError" class="eceran-error" hidden></div>
 
-                    <div class="total-box eceran-total-box">
-                        <div>
-                            <span>Estimasi harga</span>
-                            <small id="eceranBreakdown">10 Robux × Rp140</small>
+                        <div class="total-box eceran-total-box">
+                            <div>
+                                <span>Estimasi harga</span>
+                                <small id="eceranBreakdown">10 Robux × Rp140</small>
+                            </div>
+                            <strong id="eceranTotal">Rp1.400</strong>
                         </div>
-                        <strong id="eceranTotal">Rp1.400</strong>
-                    </div>
 
-                    <button type="button" id="eceranOrderBtn" class="eceran-order-btn">
-                        Pilih Nominal Eceran <span>→</span>
-                    </button>
+                        <button type="button" id="eceranOrderBtn" class="eceran-order-btn">
+                            Pilih Robux Nominal Lain <span>→</span>
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
     </section>
 
     <!-- KEUNGGULAN -->
@@ -625,15 +626,15 @@
                                 <option value="5.000 Robux" data-price="700000" data-type="Robux">5.000 Robux —
                                     Rp700.000</option>
                             </optgroup>
-                            <optgroup label="Beli Eceran (Custom)">
-                                <option value="__eceran__" data-type="Robux (Eceran)">Beli Eceran (Custom) — Rp1.400 /
-                                    10 Robux</option>
+                            <optgroup label="Robux Nominal Lain (Custom)">
+                                <option value="__eceran__" data-type="Robux Nominal Lain">Robux Nominal Lain (Custom)
+                                    — Rp1.400 / 10 Robux</option>
                             </optgroup>
                         </select>
                     </div>
 
                     <div class="form-group eceran-form-group" id="orderEceranGroup" hidden>
-                        <label for="orderEceranInput">Jumlah Robux Eceran (Min. 10)</label>
+                        <label for="orderEceranInput">Jumlah Robux Nominal Lain (Min. 10)</label>
                         <div class="eceran-stepper eceran-stepper-compact">
                             <button type="button" class="eceran-step-btn" id="orderEceranMinus"
                                 aria-label="Kurangi 10 Robux">-10</button>
@@ -795,7 +796,7 @@
         <div class="footer-links">
             <a href="#home">Beranda</a>
             <a href="#price">Harga</a>
-            <a href="#eceran">Beli Eceran</a>
+            <a href="#eceran">Robux Nominal Lain</a>
             <a href="#how">Cara Pesan</a>
             <a href="#faq">FAQ</a>
             <a href="#order">Pesan</a>

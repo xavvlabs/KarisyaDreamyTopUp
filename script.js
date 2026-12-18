@@ -110,7 +110,7 @@ function bacaJumlahEceran(raw) {
       valid: false,
       jumlah,
       harga: 0,
-      error: `Minimal pembelian eceran adalah ${ECERAN_MIN_ROBUX} Robux. Di bawah ${ECERAN_MIN_ROBUX} Robux tidak dapat diproses.`,
+      error: `Minimal pembelian Robux nominal lain adalah ${ECERAN_MIN_ROBUX} Robux. Di bawah ${ECERAN_MIN_ROBUX} Robux tidak dapat diproses.`,
     };
   }
 
@@ -204,8 +204,8 @@ function updateTotal() {
 
     if (totalNote) {
       totalNote.textContent = status.valid
-        ? `${status.jumlah.toLocaleString("id-ID")} Robux Eceran (Rp140/Robux)`
-        : `Minimal pembelian eceran ${ECERAN_MIN_ROBUX} Robux`;
+        ?`${status.jumlah.toLocaleString("id-ID")} Robux Nominal Lain (Rp140/Robux)`
+        : `Minimal pembelian Robux nominal lain ${ECERAN_MIN_ROBUX} Robux`;
     }
   } else {
     const opt = paketSelect.options[paketSelect.selectedIndex];
@@ -575,7 +575,7 @@ if (orderForm) {
         if (orderEceranInput) orderEceranInput.focus();
         return;
       }
-      paket = `${statusEceran.jumlah.toLocaleString("id-ID")} Robux (Eceran)`;
+      paket = `${statusEceran.jumlah.toLocaleString("id-ID")} Robux (Nominal Lain)`;
       harga = statusEceran.harga;
     }
 
